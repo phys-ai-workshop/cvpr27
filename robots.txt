@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phys-ai-workshop.github.io/cvpr27/sitemap.xml

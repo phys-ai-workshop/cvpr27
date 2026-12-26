@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PhysAI 2027 — Physical AI Workshop @ CVPR 2027</title>
+<meta name="description" content="The 2nd Workshop on Physical AI: Understanding and Building the Physical World, held in conjunction with CVPR 2027 in Seattle." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">PhysAI</span>
+      <span class="brand-sub">CVPR 2027</span>
+    </a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#topics">Topics</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#schedule">Schedule</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="#organizers">Organizers</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="top" class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <canvas id="hero-cloud" class="hero-cloud" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="kicker">
+      <span class="badge">CVPR 2027 Workshop</span>
+      <span class="dot">·</span>
+      <span>Half-day · In-person</span>
+      <span class="dot">·</span>
+      <a href="/">All editions</a>
+    </div>
+    <h1>
+      Physical&nbsp;AI:<br/>
+      Understanding and Building the<br/>
+      <span class="grad">Physical World</span>
+    </h1>
+    <p class="lede">
+      The 2nd Workshop on Physical AI brings together researchers across physical scene understanding,
+      spatial AI, physically grounded reconstruction and generation, and physics-based simulation —
+      connecting learned visual representations with mechanics, simulation, and physically grounded predictions.
+    </p>
+    <div class="meta">
+      <div class="meta-item">
+        <span class="meta-label">Venue</span>
+        <span class="meta-value">CVPR 2027 · Seattle, WA, USA</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Date, Location</span>
+        <span class="meta-value">TBD · Seattle Convention Center</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Format</span>
+        <span class="meta-value">Half-day · 8 Invited Talks · 3-Track Challenge</span>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="challenge.html">Explore the Challenge →</a>
+      <a class="btn ghost" href="#speakers">Speakers</a>
+      <a class="btn ghost" href="#schedule">Schedule</a>
+      <a class="btn ghost" href="#organizers">Organizers</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">01 · Overview</span>
+      <h2>About the workshop</h2>
+    </div>
+    <div class="prose">
+      <p>
+        <strong>Physical AI</strong> seeks to endow AI systems with a deep, physics-grounded understanding of
+        the real world. While recent advances in computer vision have enabled large-scale geometric
+        reconstruction, multimodal reasoning, and generative modeling, most systems remain limited in
+        modeling <em>physical properties</em> — mass, friction, material behavior, structural stability,
+        deformation, contact, and dynamic interactions.
+      </p>
+      <p>
+        The workshop centers on inferring physical properties from visual evidence, connecting learned
+        representations with differentiable simulation, and evaluating physically grounded predictions.
+        Rather than treating physics as a downstream refinement, PhysAI positions it as a core inductive
+        bias for representation learning, world modeling, and embodied interaction.
+      </p>
+      <p>
+        Building on the inaugural <a href="/eccv26/">PhysAI @ ECCV 2026</a> edition (~300 attendees and
+        636 Kaggle challenge submissions), the 2nd PhysAI workshop is a half-day program at CVPR 2027
+        featuring invited talks from leaders across vision, graphics, robotics, and simulation, together
+        with a three-track challenge covering dynamic 4D reconstruction and tracking, geometry-aware
+        novel-view synthesis, and agentic 3D/4D scene modeling.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="topics" class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">02 · Scope</span>
+      <h2>Topics of interest</h2>
+    </div>
+    <div class="topics">
+      <div class="topic">
+        <div class="topic-num">01</div>
+        <h3>Physical scene understanding</h3>
+        <p>Physical attribute estimation and reasoning — materials, mass, friction, contact, and affordances.</p>
+      </div>
+      <div class="topic">
+        <div class="topic-num">02</div>
+        <h3>Physics-aware 3D/4D reconstruction</h3>
+        <p>Dynamic reconstruction and tracking from videos and multi-view sensors that respect physical priors.</p>
+      </div>
+      <div class="topic">
+        <div class="topic-num">03</div>
+        <h3>Generative world models &amp; simulators</h3>
+        <p>Differentiable simulation, physically grounded video generation, and consistent world simulators.</p>
+      </div>
+      <div class="topic">
+        <div class="topic-num">04</div>
+        <h3>Agentic 3D/4D scene modeling</h3>
+        <p>Autonomous AI agents that plan reconstruction workflows, invoke tools, and iteratively refine physical scenes.</p>
+      </div>
+      <div class="topic">
+        <div class="topic-num">05</div>
+        <h3>Embodied AI &amp; robot learning</h3>
+        <p>Robot learning, active interaction, and physical prediction in simulation and digital twins.</p>
+      </div>
+      <div class="topic">
+        <div class="topic-num">06</div>
+        <h3>Benchmarks &amp; evaluation</h3>
+        <p>Reproducible datasets and metrics for physical validity, dynamics, and 4D scene understanding.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="speakers" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">03 · Invited speakers</span>
+      <h2>Confirmed invited speakers</h2>
+      <p class="section-sub">Eight confirmed leaders shaping the next generation of physics-grounded AI. Listed alphabetically.</p>
+    </div>
+    <div id="speakers-grid" class="people-grid speakers-grid"></div>
+    <p class="note">All eight invited speakers have confirmed their participation. Talk order, titles, and exact half-day times are TBD.</p>
+  </div>
+</section>
+
+<section id="schedule" class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">04 · Schedule</span>
+      <h2>Tentative half-day program</h2>
+      <p class="section-sub">Half-day workshop in Seattle (date &amp; exact time slot TBD) · invited talks · combined 3-track challenge session &amp; awards.</p>
+    </div>
+    <div class="schedule">
+      <div class="schedule-row head">
+        <div>Time</div><div>Session</div>
+      </div>
+      <div class="schedule-row">
+        <div class="time">TBD</div>
+        <div><strong>Opening remarks</strong> — Organizers</div>
+      </div>
+      <div class="schedule-row">
+        <div class="time">TBD</div>
+        <div><strong>Invited Talks Session I</strong> — Confirmed speakers (exact lineup &amp; titles TBD)</div>
+      </div>
+      <div class="schedule-row break">
+        <div class="time">TBD</div>
+        <div>☕ Coffee break &amp; networking</div>
+      </div>
+      <div class="schedule-row">
+        <div class="time">TBD</div>
+        <div><strong>Invited Talks Session II</strong> — Confirmed speakers (exact lineup &amp; titles TBD)</div>
+      </div>
+      <div class="schedule-row">
+        <div class="time">TBD</div>
+        <div><strong>Challenge Session &amp; Awards</strong> — Finalist talks &amp; demos across Tracks 1–3 (Reconstruction &amp; Tracking, Dynamic NVS, Agentic 3D/4D)</div>
+      </div>
+      <div class="schedule-row">
+        <div class="time">TBD</div>
+        <div><strong>Closing remarks</strong></div>
+      </div>
+    </div>
+    <p class="note">Times will be in Seattle local time (PDT). The detailed half-day timetable will be finalized once CVPR 2027 assigns our morning/afternoon slot.</p>
+  </div>
+</section>
+
+<section id="challenge" class="section">
+  <div class="container">
+    <div class="challenge-preview">
+      <div>
+        <span class="eyebrow">05 · Competition</span>
+        <h2>PhysAI 2027 Three-Track Challenge</h2>
+        <p>Dynamic 4D Reconstruction &amp; Tracking, Geometry-Aware Dynamic Novel View Synthesis, and our new Agentic 3D/4D Reconstruction track.</p>
+      </div>
+      <div class="challenge-preview-meta">
+        <span class="meta-label">Submission deadline</span>
+        <strong>TBD · CVPR 2027</strong>
+      </div>
+      <a class="btn primary" href="challenge.html">Explore the 3 tracks →</a>
+    </div>
+  </div>
+</section>
+
+<section id="organizers" class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">06 · Organizers</span>
+      <h2>Organizing committee</h2>
+      <p class="section-sub">A team spanning vision, graphics, robotics, and physics-based simulation — across Oxford VGG, MIT, UC Berkeley, NVIDIA, UCLA, UPenn, NTU, and Amazon FAR.</p>
+    </div>
+    <div id="organizers-grid" class="people-grid compact"></div>
+  </div>
+</section>
+
+<section id="sponsors" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">07 · Sponsors</span>
+      <h2>Sponsorship</h2>
+      <p class="section-sub">We welcome industry and academic sponsors to support PhysAI 2027 and its three-track challenge awards.</p>
+    </div>
+    <a class="sponsor-card" href="#contact" aria-label="Inquire about sponsoring PhysAI 2027">
+      <span class="sponsor-lockup">
+        <span class="sponsor-wordmark">Become a Sponsor</span>
+      </span>
+      <span class="sponsor-description">Support invited talks, student awards, and the PhysAI Three-Track Challenge at CVPR 2027.</span>
+      <span class="sponsor-link">Get in touch →</span>
+    </a>
+  </div>
+</section>
+
+<section id="contact" class="section alt">
+  <div class="container">
+    <div class="contact-card">
+      <div>
+        <span class="eyebrow">08 · Contact</span>
+        <h2>Get in touch</h2>
+        <p>For questions about the workshop, the challenge, or sponsorship opportunities, please reach out:</p>
+        <p class="email">
+          <a href="mailto:yushi@robots.ox.ac.uk">yushi@robots.ox.ac.uk</a>
+        </p>
+      </div>
+      <div class="contact-side">
+        <div class="contact-block">
+          <span class="meta-label">Hosted at</span>
+          <span class="meta-value">CVPR 2027, Seattle, WA, USA</span>
+        </div>
+        <div class="contact-block">
+          <span class="meta-label">Date &amp; Room</span>
+          <span class="meta-value">TBD (Seattle Convention Center)</span>
+        </div>
+        <div class="contact-block">
+          <span class="meta-label">Follow updates</span>
+          <span class="meta-value">
+            <a href="https://x.com/Oxford_VGG" target="_blank" rel="noopener">Twitter/X</a>
+            ·
+            <a href="https://www.linkedin.com/in/yushi-lan-ab6b1b173/" target="_blank" rel="noopener">LinkedIn</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>PhysAI 2027</strong> · A half-day workshop at CVPR 2027 ·
+      <a href="/">All editions</a>
+    </div>
+    <div class="muted">
+      © 2027 PhysAI Workshop Organizers. Site inspired by Forecasting Workshop &amp; MIPI Challenge.
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

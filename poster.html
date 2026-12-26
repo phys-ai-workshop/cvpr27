@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PhysAI 2027 — Poster</title>
+<meta name="description" content="One-page promo poster for the 2nd Workshop on Physical AI @ CVPR 2027." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* Self-contained A4 poster, no shared CSS/JS */
+  :root{
+    --bg:#fbfaf7; --bg-alt:#f3f1eb; --ink:#14161c; --ink-soft:#4a4f5a; --ink-muted:#7a8090;
+    --line:#e6e3da; --accent:#1c4cff; --accent-2:#ff5b3a;
+    --grad-a:#1c4cff; --grad-b:#7b3dff; --grad-c:#ff5b3a; --soft:#e8efff;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#d9d6cd;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    color:var(--ink); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    display:flex; justify-content:center; padding:24px;
+  }
+
+  /* A4 page: 210 x 297 mm */
+  .page{
+    width:210mm; height:297mm; background:var(--bg);
+    position:relative; overflow:hidden;
+    box-shadow:0 18px 60px rgba(0,0,0,.28);
+    display:flex; flex-direction:column;
+  }
+  .bg{
+    position:absolute; inset:0; pointer-events:none;
+    background-image:
+      radial-gradient(circle at 12% 6%, rgba(28,76,255,.12), transparent 34%),
+      radial-gradient(circle at 92% 10%, rgba(255,91,58,.10), transparent 36%),
+      radial-gradient(circle at 50% 102%, rgba(123,61,255,.10), transparent 42%),
+      linear-gradient(transparent 0px, transparent 31px, rgba(20,22,28,.045) 32px),
+      linear-gradient(90deg, transparent 0px, transparent 31px, rgba(20,22,28,.045) 32px);
+    background-size:auto,auto,auto,32px 32px,32px 32px;
+  }
+  .traj{ position:absolute; top:15mm; right:5mm; width:94mm; height:70mm; opacity:.5; pointer-events:none; }
+  .inner{ position:relative; padding:15mm 15mm 13mm; display:flex; flex-direction:column; justify-content:space-between; height:100%; }
+
+  /* header */
+  .top{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .brand{ display:inline-flex; align-items:baseline; gap:8px; font-weight:800; }
+  .brand .mark{
+    font-size:18px; letter-spacing:-.01em;
+    background:linear-gradient(120deg,var(--grad-a),var(--grad-b) 60%,var(--grad-c));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .brand .sub{ font-size:11px; color:var(--ink-muted); font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+  .badge{
+    background:var(--ink); color:#fff; border-radius:999px; padding:6px 13px;
+    font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  }
+
+  h1{
+    font-size:32px; line-height:1.08; letter-spacing:-.03em; font-weight:900;
+    margin:16px 0 0;
+  }
+  h1 .grad{
+    background:none; color:var(--grad-b); -webkit-text-fill-color:var(--grad-b);
+  }
+  .lede{ font-size:14px; line-height:1.48; color:var(--ink-soft); margin:12px 0 0; max-width:175mm; }
+
+  /* meta row */
+  .meta{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:15px; }
+  .mcard{ background:#fff; border:1px solid var(--line); border-radius:11px; padding:10px 12px; }
+  .mlabel{ font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-muted); font-weight:700; }
+  .mval{ font-size:12px; font-weight:600; margin-top:3px; white-space:nowrap; }
+
+  .secrow{ display:grid; grid-template-columns:0.95fr 1.05fr; gap:14px; margin-top:16px; }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-muted); font-weight:600; margin-bottom:8px;
+  }
+
+  /* topics */
+  .topics{ display:grid; grid-template-columns:1fr; gap:7.5px; }
+  .topic{ font-size:12px; line-height:1.32; color:var(--ink-soft); padding-left:16px; position:relative; }
+  .topic::before{ content:""; position:absolute; left:0; top:5px; width:7px; height:7px; border-radius:2px;
+    background:linear-gradient(120deg,var(--grad-a),var(--grad-c)); }
+  .topic b{ color:var(--ink); font-weight:700; }
+
+  /* challenge */
+  .chal{
+    background:linear-gradient(120deg,#fff7ee,#fff0eb); border:1px solid #f4dccd;
+    border-radius:12px; padding:15px 14px 13px; position:relative; overflow:hidden;
+  }
+  .chal::before{ content:""; position:absolute; inset:0 0 auto 0; height:4px;
+    background:linear-gradient(90deg,var(--grad-a),var(--grad-b),var(--grad-c)); }
+  .chal h3{ margin:0 0 5px; font-size:13.5px; letter-spacing:-.01em; }
+  .chal p{ margin:0; font-size:11px; line-height:1.38; color:var(--ink-soft); }
+  .tracks{ margin-top:8px; display:flex; flex-direction:column; gap:5.5px; }
+  .trk{ font-size:11px; color:var(--ink-soft); line-height:1.3; }
+  .trk span{ display:inline-block; background:var(--soft); color:var(--accent); font-weight:700;
+    font-size:9px; letter-spacing:.04em; text-transform:uppercase; padding:2px 6px; border-radius:999px; margin-right:6px; }
+
+  /* speakers: 4 x 2 balanced grid for 8 confirmed speakers */
+  .spk-block{ margin-top:16px; }
+  .spk{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:4mm 4mm;
+    margin:0 auto;
+    width:156mm;
+    max-width:100%;
+  }
+  .sp{ text-align:center; }
+  .ava{ width:20mm; height:20mm; border-radius:50%; margin:0 auto 6px; overflow:hidden; position:relative;
+    border:1px solid var(--line); background:var(--bg-alt);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; color:var(--ink-muted); }
+  .ava::before{ content:attr(data-i); }
+  .ava img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 20%; }
+  .sp b{ display:block; font-size:10.4px; font-weight:700; line-height:1.18; }
+  .sp i{ font-style:normal; color:var(--ink-muted); font-size:8.4px; display:block; line-height:1.2; margin-top:2px; }
+
+  /* organizers strip */
+  .org{ margin-top:14px; padding:12px 15px; background:var(--bg-alt); border:1px solid var(--line); border-radius:12px; }
+  .org .affs{ font-size:11.5px; color:var(--ink-soft); line-height:1.5; margin-top:5px; }
+  .org .affs b{ color:var(--ink); }
+
+  /* footer / CTA */
+  .foot{ padding-top:13px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
+  .cta strong{ font-size:13px; }
+  .cta .row{ font-size:11.8px; color:var(--ink-soft); margin-top:3.5px; }
+  .cta a{ color:var(--accent); text-decoration:none; font-weight:600; }
+  .foot-right{ display:flex; align-items:flex-end; gap:12px; }
+  .qr{ width:17mm; height:17mm; padding:2px; background:#fff; border:1px solid var(--line); border-radius:6px; display:block; }
+  .stamp{ text-align:right; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--ink-muted); line-height:1.6; }
+  .stamp .big{
+    font-family:'Inter',sans-serif; font-weight:900; font-size:20px; letter-spacing:-.02em;
+    color:var(--grad-b); -webkit-text-fill-color:var(--grad-b); display:block;
+  }
+
+  @media print{
+    @page{ size:A4; margin:0; }
+    html,body{ width:210mm; height:297mm; overflow:hidden; }
+    body{ background:#fff; padding:0; display:block; }
+    .page{ width:210mm; height:297mm; box-shadow:none; break-after:page; }
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bg"></div>
+  <svg class="traj" viewBox="0 0 400 300" aria-hidden="true">
+    <defs>
+      <linearGradient id="tg" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#1c4cff"/>
+        <stop offset="0.55" stop-color="#7b3dff"/>
+        <stop offset="1" stop-color="#ff5b3a"/>
+      </linearGradient>
+    </defs>
+    <path d="M10 260 Q200 -40 390 260" fill="none" stroke="url(#tg)" stroke-width="2" stroke-dasharray="1.5 9" stroke-linecap="round"/>
+    <g fill="url(#tg)">
+      <circle cx="10" cy="260" r="4.5"/>
+      <circle cx="67" cy="183" r="4.5"/>
+      <circle cx="124" cy="134" r="4.5"/>
+      <circle cx="181" cy="111" r="4.5"/>
+      <circle cx="238" cy="116" r="4.5"/>
+      <circle cx="295" cy="147" r="4.5"/>
+      <circle cx="352" cy="206" r="4.5"/>
+      <circle cx="390" cy="260" r="6"/>
+    </g>
+  </svg>
+  <div class="inner">
+
+    <div class="top">
+      <div class="brand"><span class="mark">PhysAI</span><span class="sub">CVPR 2027</span></div>
+      <div class="badge">2nd Workshop · Half-day · In-person</div>
+    </div>
+
+    <h1>Physical&nbsp;AI<br/>Understanding &amp; Building<br/>the <span class="grad">Physical World</span></h1>
+
+    <p class="lede">
+      The <b>2nd Workshop on Physical AI</b> brings together researchers across physical scene understanding,
+      spatial AI, physically grounded reconstruction and generation, and physics-based simulation —
+      connecting learned representations with mechanics and simulation. <b>8 confirmed invited talks · 3-track challenge.</b>
+    </p>
+
+    <div class="meta">
+      <div class="mcard"><div class="mlabel">Venue</div><div class="mval">CVPR 2027 · Seattle, WA</div></div>
+      <div class="mcard"><div class="mlabel">Date, Location</div><div class="mval">TBD · Seattle Convention Center</div></div>
+      <div class="mcard"><div class="mlabel">Format</div><div class="mval">Half-day · 8 Talks · 3 Tracks</div></div>
+    </div>
+
+    <div class="secrow">
+      <div>
+        <div class="eyebrow">Topics of interest</div>
+        <div class="topics">
+          <div class="topic"><b>Physical scene understanding</b></div>
+          <div class="topic"><b>Physics-aware 3D/4D reconstruction</b></div>
+          <div class="topic"><b>Generative world models &amp; simulators</b></div>
+          <div class="topic"><b>Agentic 3D/4D scene modeling</b></div>
+          <div class="topic"><b>Embodied AI &amp; robot learning</b></div>
+          <div class="topic"><b>Benchmarks &amp; evaluation</b></div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Competition</div>
+        <div class="chal">
+          <h3>PhysAI 2027 Three-Track Challenge</h3>
+          <p>Building on Syn4D (636 ECCV 2026 submissions) with held-out evaluation and a new autonomous agent track.</p>
+          <div class="tracks">
+            <div class="trk"><span>Track 1</span>Dynamic 4D Reconstruction &amp; Tracking</div>
+            <div class="trk"><span>Track 2</span>Geometry-Aware Dynamic Novel View Synthesis</div>
+            <div class="trk"><span>Track 3</span>Agentic 3D/4D Reconstruction <b>(New)</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spk-block">
+      <div class="eyebrow">Confirmed invited speakers (alphabetical)</div>
+      <div class="spk">
+        <div class="sp"><span class="ava" data-i="AD"><img src="assets/speakers/angela_dai.jpg" alt="Angela Dai" onerror="this.remove()"/></span><b>Angela Dai</b><i>TU Munich</i></div>
+        <div class="sp"><span class="ava" data-i="AK"><img src="assets/speakers/angjoo_kanazawa.jpg" alt="Angjoo Kanazawa" onerror="this.remove()"/></span><b>Angjoo Kanazawa</b><i>UC Berkeley / Amazon FAR</i></div>
+        <div class="sp"><span class="ava" data-i="CF"><img src="assets/speakers/chelsea_finn.jpg" alt="Chelsea Finn" onerror="this.remove()"/></span><b>Chelsea Finn</b><i>Stanford</i></div>
+        <div class="sp"><span class="ava" data-i="MS"><img src="assets/speakers/masha_shugrina.jpg" alt="Masha Shugrina" onerror="this.remove()"/></span><b>Masha Shugrina</b><i>NVIDIA</i></div>
+        <div class="sp"><span class="ava" data-i="QW"><img src="assets/speakers/qianqian_wang.jpg" alt="Qianqian Wang" onerror="this.remove()"/></span><b>Qianqian Wang</b><i>Harvard</i></div>
+        <div class="sp"><span class="ava" data-i="SW"><img src="assets/speakers/shenlong_wang.jpg" alt="Shenlong Wang" onerror="this.remove()"/></span><b>Shenlong Wang</b><i>UIUC</i></div>
+        <div class="sp"><span class="ava" data-i="TK"><img src="assets/speakers/taku_komura.jpg" alt="Taku Komura" onerror="this.remove()"/></span><b>Taku Komura</b><i>HKU</i></div>
+        <div class="sp"><span class="ava" data-i="WM"><img src="assets/speakers/wojciech_matusik.jpg" alt="Wojciech Matusik" onerror="this.remove()"/></span><b>Wojciech Matusik</b><i>MIT CSAIL</i></div>
+      </div>
+    </div>
+
+    <div class="org">
+      <div class="eyebrow" style="margin:0;">Organized by</div>
+      <div class="affs"><b>Oxford VGG</b> · <b>MIT</b> · <b>UC Berkeley</b> · <b>NVIDIA</b> · <b>UCLA</b> · <b>UPenn</b> · <b>NTU</b> · <b>Amazon FAR</b></div>
+    </div>
+
+    <div class="foot">
+      <div class="cta">
+        <strong>Join the challenge &amp; the conversation.</strong>
+        <div class="row">Contact: <a href="mailto:yushi@robots.ox.ac.uk">yushi@robots.ox.ac.uk</a></div>
+        <div class="row">Website: <a href="https://phys-ai-workshop.github.io/cvpr27/">phys-ai-workshop.github.io/cvpr27</a></div>
+      </div>
+      <div class="foot-right">
+        <img class="qr" src="assets/physai_qr.svg" alt="QR code to PhysAI CVPR 2027 website" onerror="this.remove()" />
+        <div class="stamp">
+          <span class="big">PhysAI&nbsp;2027</span>
+          CVPR 2027 · Seattle<br/>2nd Workshop on Physical AI
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
